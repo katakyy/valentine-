@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(#ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: absolute;
+            top: -10%;
+            user-select: none;
+            z-index: 0;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Content Card */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #ff69b4;
+        }
+
+        .page { display: none; animation: fadeIn 0.8s ease-in; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { color: #d02090; margin-bottom: 10px; }
+        p { color: #555; font-size: 1.1rem; }
+
+        .btn {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+        }
+
+        .btn:hover { transform: scale(1.1); background-color: #ff1493; }
+
+        .icon { font-size: 50px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <div class="container">
+        <div id="page1" class="page active">
+            <div class="icon">🎁</div>
+            <h1>Helloo my beautiful queen!!!</h1>
+            <p>I made something for u hehehehe...</p>
+            <button class="btn" onclick="nextPage(2)">Click to open</button>
+        </div>
+
+        <div id="page2" class="page">
+            <div class="icon">💖</div>
+            <h1>Will you be my Valentineeeeee?</h1>
+            <p>You made my life so much better , i am really greatful to have u baby!!.</p>
+            <button class="btn" onclick="nextPage(3)">YES!</button>
+            <button class="btn" onclick="nextPage(3)">ABSOLUTELY!</button>
+        </div>
+
+        <div id="page3" class="page">
+            <div class="icon">💑</div>
+            <h1>YAY! ❤️</h1>
+            <p>MUHEHEHEHEHEHHEHEHE!</p>
+            <p style="font-size: 0.8rem; color: #ff69b4;">(Check your messages for your next surprise)</p>
+        </div>
+    </div>
+
+    <script>
+        // Switch between pages
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        // Generate background hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.getElementById('heart-container').appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
